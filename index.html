@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ithildin: the next evolution of product identification</title>
+<meta name="description" content="Ithildin: sub-cent RF product identification. Patent pending.">
+<meta property="og:title" content="Ithildin">
+<meta property="og:description" content="The next evolution of product identification.">
+<meta property="og:image" content="assets/tag-sheet.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#04070D}
+.topbar{position:absolute;left:0;right:0;top:0;z-index:10}
+.jr{position:relative;margin-top:96px;display:flex;flex-direction:column;gap:120px}
+.jr:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(#7FE3FF00,#7FE3FF66 8%,#7FE3FF66 92%,#7FE3FF00)}
+.jr-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.jr-row:nth-child(even) .jr-img{order:2}
+.jr-dot{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#04070D;border:2px solid #7FE3FF;box-shadow:0 0 0 6px #7FE3FF1F,0 0 18px #7FE3FF99}
+.jr-img{display:block;width:100%;min-width:0;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid #24345A;box-shadow:0 30px 80px -30px #000}
+.jr-step{margin:0 0 18px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:#7FE3FF;display:flex;gap:14px;align-items:center}
+.jr-step span{font-variant-numeric:tabular-nums;opacity:.6}
+.jr-title{margin:0 0 14px;font-size:clamp(30px,3.4vw,46px);line-height:1.05;font-weight:500;letter-spacing:-.03em;max-width:14ch}
+.jr-line{margin:0;font-size:18px;line-height:1.5;color:#9AA8C6;max-width:30ch}
+.jr-end{margin-top:140px;text-align:center}
+.jr-end p{margin:0;font-size:clamp(44px,7vw,96px);line-height:1;font-weight:500;letter-spacing:-.04em}
+.jr-end span{color:#7FE3FF;text-shadow:0 0 40px #7FE3FF66}
+@media (max-width:760px){.jr{gap:72px;margin-top:64px}.jr:before{left:6px}.jr-row{grid-template-columns:minmax(0,1fr);gap:24px;padding-left:28px}.jr-row:nth-child(even) .jr-img{order:0}.jr-dot{left:6px;top:0;margin-top:-6.5px}.jr-end{margin-top:96px;text-align:left}}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.stage{position:absolute;inset:0;overflow:hidden;background-color:#060B16;background-image:radial-gradient(ellipse at 62% 48%,rgba(90,160,255,.10),transparent 60%),linear-gradient(rgba(110,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(110,170,255,.06) 1px,transparent 1px);background-size:100% 100%,48px 48px,48px 48px}
+.stage .film{position:absolute;inset:0;margin:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity .45s}
+.stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;transition:opacity .35s;z-index:2}
+.stage .film [class^="k"],.stage .film [class^="m"]{stroke:#5F769F;stroke-opacity:.55;stroke-linecap:round}
+.topfade{position:absolute;left:0;right:0;top:0;height:180px;background:linear-gradient(rgba(4,7,13,.85),rgba(4,7,13,0));pointer-events:none;z-index:6}
+.flash{position:absolute;inset:0;background:#F4F7FC;opacity:0;transition:opacity .28s;pointer-events:none;z-index:5}
+.hero-over{position:absolute;top:150px;left:max(32px,calc((100% - 1200px) / 2 + 32px));max-width:520px;pointer-events:none;z-index:7;transition:opacity .4s}
+.hero-over a{pointer-events:auto}
+@media (max-width:860px){.hero{height:100svh;min-height:640px}.hero-over{top:150px;left:24px;right:24px;max-width:none}}
+a{color:#E6ECF8}a:hover{color:#7FE3FF}
+.ring{transform-box:fill-box;transform-origin:center;animation:ping 8s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
+.bob{animation:bob .42s ease-in-out infinite alternate}
+.fly{transform-origin:center;animation:fly 7s ease-in-out infinite}
+.abs{position:absolute;left:0;top:0;width:100%;height:100%}.film{display:block;object-fit:cover;background:#060B16}
+@keyframes fly{50%{transform:translateY(-6px) rotate(-0.35deg)}}
+@keyframes bob{to{transform:translateY(1.2px)}}
+@keyframes ping{0%{transform:scale(1);opacity:.8}45%{transform:scale(6);opacity:0}100%{transform:scale(6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none;opacity:.35}.bob{animation:none}.fly{animation:none}}
+.k0_45{stroke:#0B1640;stroke-width:0.45;stroke-linejoin:round}.k0_5{stroke:#0B1640;stroke-width:0.5;stroke-linejoin:round}.k0_6{stroke:#0B1640;stroke-width:0.6;stroke-linejoin:round}.k0_7{stroke:#0B1640;stroke-width:0.7;stroke-linejoin:round}.k0_8{stroke:#0B1640;stroke-width:0.8;stroke-linejoin:round}.k0_9{stroke:#0B1640;stroke-width:0.9;stroke-linejoin:round}.k1_0{stroke:#0B1640;stroke-width:1.0;stroke-linejoin:round}.k1_1{stroke:#0B1640;stroke-width:1.1;stroke-linejoin:round}.k1_2{stroke:#0B1640;stroke-width:1.2;stroke-linejoin:round}.m0_6{stroke:#0B1640;stroke-width:0.6}.m0_7{stroke:#0B1640;stroke-width:0.7}.m0_8{stroke:#0B1640;stroke-width:0.8}.m0_9{stroke:#0B1640;stroke-width:0.9}.m1{stroke:#0B1640;stroke-width:1}.m1_2{stroke:#0B1640;stroke-width:1.2}.m1_6{stroke:#0B1640;stroke-width:1.6}.t{fill:var(--brand)}
+
+th,td{text-align:left;padding:18px 16px;border-bottom:1px solid #1C2740;font-weight:400}
+th{font-weight:500}
+</style>
+
+<script src="assets/three.min.js"></script>
+</head>
+<body>
+
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; color: #E6ECF8; background: #04070D; width: 100%; --brand: #6182B8">
+
+<header class="topbar" style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E6ECF8" aria-label="Ithildin home">
+<svg width="26" height="26" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" fill="#6182B8"></rect><path d="M4.5 5V13M7.2 13L10.8 5M11.7 9H15.3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path></svg>
+<span style="font-size: 18px; font-weight: 600; letter-spacing: 0.32em">ITHILDIN</span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px">
+<a href="#vision" style="text-decoration: none">Vision</a>
+<a href="#cost" style="text-decoration: none">Cost</a>
+<a href="#tech" style="text-decoration: none">How it works</a>
+<a href="#readers" style="text-decoration: none">Readers</a>
+<a href="#research" style="text-decoration: none">Research</a>
+<a href="#contact" style="text-decoration: none">Contact</a>
+</nav>
+</header>
+
+<section id="top" class="hero">
+<div class="hero-over" id="heroOver">
+<p style="margin: 0 0 16px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #6FA8FF; font-weight: 500">Ithildin</p>
+<h1 style="margin: 0 0 32px; font-size: clamp(38px, 4.6vw, 66px); line-height: 1.02; font-weight: 500; letter-spacing: -0.035em">The next evolution of product identification.</h1>
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #7FE3FF; color: #04070D; text-decoration: none; font-size: 16px; font-weight: 500">Request a pilot</a>
+<p style="margin: 20px 0 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #A9B6D3; font-weight: 500">Patent pending</p>
+</div>
+<div class="stage">
+
+<canvas id="tag3d" role="img" aria-label="A 3D model of the Ithildin tag: a 70 by 45 millimetre white label cut with dark metal rune strokes. Drag to rotate."></canvas>
+<div class="topfade"></div>
+</div>
+</section>
+
+<section id="vision" style="background: #0A1224; color: #E6ECF8; border-top: 1px solid #16213A; border-bottom: 1px solid #16213A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 140px 32px 120px">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; opacity: 0.8">Vision</p>
+<h2 style="margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.02; font-weight: 500; letter-spacing: -0.03em; max-width: 16ch">One tag. Every step of a product&#8217;s life.</h2>
+<div class="jr">
+<div class="jr-row">
+<div class="jr-dot"></div>
+<img class="jr-img" src="assets/made.webp" alt="A roll of shipping labels, each printed with an Ithildin tag that rings with its own radio signature." loading="lazy">
+<div class="jr-txt">
+<p class="jr-step"><span>01</span>Made</p>
+<h3 class="jr-title">Tagged at the source.</h3>
+<p class="jr-line">Every item gets its own radio ID the moment it is made.</p>
+</div>
+</div>
+<div class="jr-row">
+<div class="jr-dot"></div>
+<img class="jr-img" src="assets/stored.webp" alt="A warehouse aisle; a disc-shaped reader hung from the roof sends one ping down through the racks and every carton answers." loading="lazy">
+<div class="jr-txt">
+<p class="jr-step"><span>02</span>Stored</p>
+<h3 class="jr-title">Shelves that count themselves.</h3>
+<p class="jr-line">One ping from the ceiling reads every shelf.</p>
+</div>
+</div>
+<div class="jr-row">
+<div class="jr-dot"></div>
+<img class="jr-img" src="assets/packed.webp" alt="A white crescent reader on a slim arm over a packing bench, a tagged parcel beneath it." loading="lazy">
+<div class="jr-txt">
+<p class="jr-step"><span>03</span>Packed</p>
+<h3 class="jr-title">Packed and logged in one motion.</h3>
+<p class="jr-line">Set it down. It is recorded.</p>
+</div>
+</div>
+<div class="jr-row">
+<div class="jr-dot"></div>
+<img class="jr-img" src="assets/sorted.webp" alt="The TR-1 conveyor reader on a fulfilment line, tagged parcels on the belt." loading="lazy">
+<div class="jr-txt">
+<p class="jr-step"><span>04</span>Sorted</p>
+<h3 class="jr-title">Sorted at belt speed.</h3>
+<p class="jr-line">Every parcel identified, any way up.</p>
+</div>
+</div>
+<div class="jr-row">
+<div class="jr-dot"></div>
+<img class="jr-img" src="assets/shipped.webp" alt="A dock door with a trailer backed in; crescent readers either side read a tagged pallet as it passes." loading="lazy">
+<div class="jr-txt">
+<p class="jr-step"><span>05</span>Shipped</p>
+<h3 class="jr-title">Know everything that enters and leaves.</h3>
+<p class="jr-line">Every pallet logged at the door.</p>
+</div>
+</div>
+</div>
+<div class="jr-end">
+<p>Every product.<br>Every item.<br><span>Everywhere.</span></p>
+</div>
+</div>
+</section>
+
+<section id="cost" style="max-width: 1200px; margin: 0 auto; padding: 160px 32px 140px">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #6FA8FF; font-weight: 500">Cost</p>
+<div style="display: flex; flex-wrap: wrap; gap: 64px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 380px">
+<p style="margin: 0; font-size: clamp(96px, 14vw, 200px); line-height: 0.9; font-weight: 500; letter-spacing: -0.05em; color: #7FE3FF; text-shadow: 0 0 48px rgba(127,227,255,0.35)">&lt;1&cent;</p>
+<h2 style="margin: 32px 0 16px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; max-width: 16ch">Sub-cent RF product identification.</h2>
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #A9B6D3; font-weight: 500">Target cost per tag at volume</p>
+</div>
+<figure style="margin: 0; flex: 1 1 520px; max-width: 680px">
+<img src="assets/tag-sheet.webp" alt="A sheet of nine Ithildin tags, each cut with rune strokes." loading="lazy" style="display: block; width: 100%; height: auto">
+</figure>
+</div>
+</section>
+
+<section id="path" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 40px">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #6FA8FF; font-weight: 500">The path</p>
+<h2 style="margin: 0 0 24px; font-size: clamp(34px, 4.5vw, 56px); line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; max-width: 18ch">From shipping labels to every product.</h2>
+<div style="height: 48px"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 1px solid #24345A">
+<span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500">Now</span>
+<span style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em">Shipping labels</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 1px solid #24345A">
+<span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500">Next</span>
+<span style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em">Cases and pallets</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 1px solid #24345A">
+<span style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500">Goal</span>
+<span style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em">Every product</span>
+</div>
+</div>
+</section>
+
+<section id="tech" style="max-width: 1200px; margin: 0 auto; padding: 160px 32px 120px">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #6FA8FF; font-weight: 500">How it works</p>
+<h2 style="margin: 0 0 72px; font-size: clamp(34px, 4.5vw, 56px); line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; max-width: 18ch">Stick. Link. Track.</h2>
+<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #24345A">
+<li style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 36px 0; border-bottom: 1px solid #1C2740">
+<span style="flex: 0 0 64px; font-size: 15px; color: #6FA8FF">01</span>
+<span style="flex: 1 1 240px; font-size: 28px; font-weight: 500">Stick</span>
+<span style="flex: 2 1 420px; font-size: 18px; line-height: 1.55; color: #9AA8C6">Peel a tag onto any product or package.</span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 36px 0; border-bottom: 1px solid #1C2740">
+<span style="flex: 0 0 64px; font-size: 15px; color: #6FA8FF">02</span>
+<span style="flex: 1 1 240px; font-size: 28px; font-weight: 500">Link</span>
+<span style="flex: 2 1 420px; font-size: 18px; line-height: 1.55; color: #9AA8C6">A camera pairs the tag&rsquo;s number with your barcode.</span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 36px 0; border-bottom: 1px solid #1C2740">
+<span style="flex: 0 0 64px; font-size: 15px; color: #6FA8FF">03</span>
+<span style="flex: 1 1 240px; font-size: 28px; font-weight: 500">Track</span>
+<span style="flex: 2 1 420px; font-size: 18px; line-height: 1.55; color: #9AA8C6">Readers find the item from then on.</span>
+</li>
+</ol>
+</section>
+
+<section id="readers" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 120px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
+<div style="flex: 1 1 420px; max-width: 560px"><img src="assets/reader-tr1.webp" alt="The Ithildin TR-1 reader: two tall white crescent arms rising beside a conveyor and curling in at the top, with parcels of every height passing between them." style="display: block; width: 100%; height: auto" loading="lazy" style="display: block; width: 100%; max-height: 640px; object-fit: contain"></div>
+<div style="flex: 1 1 340px">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #6FA8FF; font-weight: 500">Readers</p>
+<h2 style="margin: 0 0 20px; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; max-width: 16ch">Readers for conveyors, docks, shelves and exits.</h2>
+</div>
+</div>
+</section>
+
+<section id="research" style="max-width: 1200px; margin: 0 auto; padding: 160px 32px 120px">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #6FA8FF; font-weight: 500">Research</p>
+<h2 style="margin: 0 0 72px; font-size: clamp(34px, 4.5vw, 56px); line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; max-width: 24ch">Bits per tag, measured on the bench.</h2>
+<ol style="list-style: none; margin: 0; padding: 0">
+<li style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 0 0 48px; border-left: 1px solid #24345A; margin-left: 6px; padding-left: 40px; position: relative">
+<span style="position: absolute; left: -7px; top: 4px; width: 13px; height: 13px; background: #6FA8FF"></span>
+<span style="flex: 0 0 140px; font-size: 15px; color: #6FA8FF">Nov 14, 2026</span>
+<span style="flex: 1 1 420px"><span style="display: block; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500; margin-bottom: 6px">1 bit</span><span style="display: block; font-size: 24px; font-weight: 500; margin-bottom: 8px">First strip read</span></span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 0 0 48px; border-left: 1px solid #24345A; margin-left: 6px; padding-left: 40px; position: relative">
+<span style="position: absolute; left: -7px; top: 4px; width: 13px; height: 13px; background: #6FA8FF"></span>
+<span style="flex: 0 0 140px; font-size: 15px; color: #6FA8FF">Nov 15, 2026</span>
+<span style="flex: 1 1 420px"><span style="display: block; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500; margin-bottom: 6px">1.6 bits per strip</span><span style="display: block; font-size: 24px; font-weight: 500; margin-bottom: 8px">Three angles per strip</span></span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 0 0 48px; border-left: 1px solid #24345A; margin-left: 6px; padding-left: 40px; position: relative">
+<span style="position: absolute; left: -7px; top: 4px; width: 13px; height: 13px; background: #6FA8FF"></span>
+<span style="flex: 0 0 140px; font-size: 15px; color: #6FA8FF">Nov 23, 2026</span>
+<span style="flex: 1 1 420px"><span style="display: block; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500; margin-bottom: 6px">3 bits per strip</span><span style="display: block; font-size: 24px; font-weight: 500; margin-bottom: 8px">Eight states, read blind</span></span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 0 0 48px; border-left: 1px solid #24345A; margin-left: 6px; padding-left: 40px; position: relative">
+<span style="position: absolute; left: -7px; top: 4px; width: 13px; height: 13px; background: #6FA8FF"></span>
+<span style="flex: 0 0 140px; font-size: 15px; color: #6FA8FF">Nov 27&ndash;28, 2026</span>
+<span style="flex: 1 1 420px"><span style="display: block; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500; margin-bottom: 6px">6 bits per tag</span><span style="display: block; font-size: 24px; font-weight: 500; margin-bottom: 8px">First coded tags</span></span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 0 0 48px; border-left: 1px solid #24345A; margin-left: 6px; padding-left: 40px; position: relative">
+<span style="position: absolute; left: -7px; top: 4px; width: 13px; height: 13px; background: #6FA8FF"></span>
+<span style="flex: 0 0 140px; font-size: 15px; color: #6FA8FF">Dec 3, 2026</span>
+<span style="flex: 1 1 420px"><span style="display: block; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500; margin-bottom: 6px">10 bits per tag</span><span style="display: block; font-size: 24px; font-weight: 500; margin-bottom: 8px">1,024 codes, read blind</span></span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 0 0 48px; border-left: 1px solid #24345A; margin-left: 6px; padding-left: 40px; position: relative">
+<span style="position: absolute; left: -7px; top: 4px; width: 13px; height: 13px; background: #6FA8FF"></span>
+<span style="flex: 0 0 140px; font-size: 15px; color: #6FA8FF">Dec 7, 2026</span>
+<span style="flex: 1 1 420px"><span style="display: block; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500; margin-bottom: 6px">15 bits per tag</span><span style="display: block; font-size: 24px; font-weight: 500; margin-bottom: 8px">32,768 codes</span></span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 0 0 48px; border-left: 1px dashed #24345A; margin-left: 6px; padding-left: 40px; position: relative">
+<span style="position: absolute; left: -7px; top: 4px; width: 13px; height: 13px; background: #6FA8FF"></span>
+<span style="flex: 0 0 140px; font-size: 15px; color: #6FA8FF">Dec 14, 2026</span>
+<span style="flex: 1 1 420px"><span style="display: block; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500; margin-bottom: 6px">18 bits per tag</span><span style="display: block; font-size: 24px; font-weight: 500; margin-bottom: 8px">262,144 codes</span></span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 0 0 48px; margin-left: 6px; padding-left: 40px; position: relative; border-left: 1px dashed #24345A">
+<span style="position: absolute; left: -7px; top: 4px; width: 11px; height: 11px; border: 1px solid #6FA8FF; background: #04070D"></span>
+<span style="flex: 0 0 140px; font-size: 15px; color: #6FA8FF">Next</span>
+<span style="flex: 1 1 420px"><span style="display: block; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500; margin-bottom: 6px">30 bits per tag</span><span style="display: block; font-size: 24px; font-weight: 500; margin-bottom: 8px">A full parcel ID</span></span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 0 0 8px; margin-left: 6px; padding-left: 40px; position: relative; border-left: 1px dashed transparent">
+<span style="position: absolute; left: -7px; top: 4px; width: 11px; height: 11px; border: 1px solid #6FA8FF; background: #04070D"></span>
+<span style="flex: 0 0 140px; font-size: 15px; color: #6FA8FF">Goal</span>
+<span style="flex: 1 1 420px"><span style="display: block; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #6FA8FF; font-weight: 500; margin-bottom: 6px">95 bits per tag</span><span style="display: block; font-size: 24px; font-weight: 500; margin-bottom: 8px">A product code</span></span>
+</li>
+</ol>
+</section>
+
+<section id="contact" style="border-top: 1px solid #1C2740">
+<div style="max-width: 1200px; margin: 0 auto; padding: 140px 32px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 1; font-weight: 500; letter-spacing: -0.035em; max-width: 12ch">Run a pilot.</h2>
+<a href="mailto:[YOUR EMAIL]" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #7FE3FF; color: #04070D; text-decoration: none; font-size: 16px; font-weight: 500">Request a pilot</a>
+</div>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #7D8AA8; border-top: 1px solid #1C2740">
+<span>&copy; 2026 Ithildin &middot; Patent pending</span>
+<span>College Park, MD</span>
+<span>Truck model: DAF XF 105, Blend Swap #83708, CC BY 3.0 · Trees: TyroSmith, Blend Swap #76081, CC0 · Pallet: Alex human, CC BY 4.0 · Warehouse shelf: Arsen Ismailov, CC BY 4.0 (Sketchfab)</span>
+</footer>
+
+</div>
+
+<script>
+
+class Component {
+  refs() {
+    if (!this._refs) {
+      this.els = {};
+      const ids = ['film', 'tag3d', 'heroOver', 'heroHint', 'flash'];
+      this._refs = {};
+      ids.forEach((id) => { this._refs['ref_' + id] = (el) => { if (el) this.els[id] = el; }; });
+    }
+    return this._refs;
+  }
+  componentDidMount() {
+    const v = this.els && this.els.film;
+    if (v) { v.muted = true; v.addEventListener('ended', () => { if (!v.loop) this.endFilm(); }); }
+    this.initTag();
+  }
+  componentWillUnmount() { this.disposeTag(); }
+  renderVals() { return Object.assign({}, this.refs()); }
+
+  initTag(tries) {
+    const TAGW = 876 / 1920;
+    tries = tries || 0;
+    const cv = this.els && this.els.tag3d, T = typeof window !== 'undefined' ? window.THREE : null;
+    if (!cv || (!T && tries < 200)) { if (tries < 200) this._tagWait = setTimeout(() => this.initTag(tries + 1), 50); return; }
+    if (this._tag) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let R = null;
+    try { if (T) R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { R = null; }
+    if (!R) { cv.style.display = 'none'; this._noGL = true; return; }
+    R.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2));
+    R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.1;
+    const S = new T.Scene();
+    const pm = new T.PMREMGenerator(R), room = new T.Scene();
+    room.add(new T.Mesh(new T.BoxGeometry(60, 30, 60), new T.MeshBasicMaterial({ color: 0x1a2438, side: T.BackSide })));
+    const panel = (w, h, x, y, z, ry, rx, c) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0); room.add(m); };
+    panel(30, 6, 0, 14.5, 0, 0, Math.PI / 2, 0xffffff); panel(10, 18, -29, 4, 0, Math.PI / 2, 0, 0xdfe9ff); panel(14, 12, 29, 2, -6, -Math.PI / 2, 0, 0x5fd8ff); panel(24, 10, 0, 3, 29, Math.PI, 0, 0x8fa8d8);
+    S.environment = pm.fromScene(room, 0.03).texture;
+    const key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(-30, 60, 40); S.add(key);
+    const rim = new T.DirectionalLight(0x7fe3ff, 2.2); rim.position.set(40, -20, 30); S.add(rim);
+    S.add(new T.HemisphereLight(0xcfe0ff, 0x0a1224, 0.45));
+    const cam = new T.PerspectiveCamera(26, 1, 1, 2000);
+    const G = new T.Group(); S.add(G);
+    const brand = new T.Color('#7FE3FF');
+    const rr = (w, h, r) => { const s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+    const slab = (w, h, r, d, mat, z) => { const g = new T.ExtrudeGeometry(rr(w, h, r), { depth: d, bevelEnabled: true, bevelThickness: Math.min(0.12, d / 3), bevelSize: 0.12, bevelSegments: 10, curveSegments: 32 }); g.translate(0, 0, z); const m = new T.Mesh(g, mat); G.add(m); return m; };
+    const W = 70, H = 45;
+    const face = new T.MeshPhysicalMaterial({ color: 0xf7f8fb, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+    const foil = new T.MeshStandardMaterial({ color: 0xd9dde4, metalness: 1, roughness: 0.22 });
+    const armor = new T.MeshPhysicalMaterial({ color: 0x3a4252, metalness: 1, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.06 });
+    const core = new T.MeshStandardMaterial({ color: 0x0b1020, emissive: new T.Color(0x7fe3ff), emissiveIntensity: 1.8, roughness: 0.4 });
+    const mark = new T.MeshStandardMaterial({ color: 0x0b1020, emissive: brand, emissiveIntensity: 1.2, roughness: 0.5 });
+    slab(W, H, 2.2, 0.08, foil, -0.42);
+    slab(W - 0.06, H - 0.06, 2.18, 0.7, face, -0.3);
+    const top = 0.52;
+    [[-26.523, 6.842, -27.909, 15.158], [-23.52, 6.842, -24.906, 15.158], [-27.139, 8.459, -28.063, 9.268], [-26.792, 8.459, -23.789, 8.459], [-18.76, 6.842, -16.45, 15.158], [-18.311, 8.459, -21.083, 5.918], [-17.618, 8.459, -20.852, 8.459], [-10.188, 6.842, -8.873, 10.884], [-8.681, 12.271, -7.878, 15.158], [-9.226, 10.307, -6.454, 8.921], [-7.917, 13.772, -6.993, 14.581], [-9.033, 16.082, -6.723, 14.234], [-0.809, 6.842, -2.195, 15.158], [2.195, 6.842, 0.809, 15.158], [-1.656, 11.924, -3.388, 12.617], [-3.388, 12.617, -3.388, 10.076], [-2.002, 11.924, -2.926, 12.732], [7.07, 6.842, 7.07, 15.158], [10.073, 6.842, 10.073, 15.158], [4.968, 15.158, 5.245, 15.158], [7.07, 15.158, 8.918, 14.003], [8.918, 14.003, 7.07, 12.848], [16.334, 6.842, 14.948, 15.158], [19.337, 6.842, 18.548, 10.884], [18.433, 12.271, 17.951, 15.158], [15.487, 11.924, 13.755, 12.617], [13.755, 12.617, 13.755, 10.076], [15.487, 11.924, 13.755, 12.617], [13.755, 12.617, 13.755, 10.076], [12.846, 15.158, 13.123, 15.158], [25.714, 6.842, 25.714, 15.158], [26.061, 13.772, 26.985, 14.581], [25.368, 13.772, 24.444, 14.581], [-26.523, -4.158, -27.909, 4.158], [-23.52, -4.158, -24.906, 4.158], [-27.37, 0.924, -25.291, -0.462], [-27.1, -0.693, -24.097, -0.693], [-17.605, -4.158, -17.605, 4.158], [-17.374, 0.924, -15.295, 0.0], [-15.295, 0.0, -17.374, -0.924], [-17.605, 4.158, -19.684, 2.772], [-10.073, -4.158, -10.073, 4.158], [-7.07, -4.158, -7.07, 4.158], [-11.228, -1.617, -8.918, -3.465], [-12.753, 2.772, -12.475, 2.772], [-0.693, -4.158, 0.622, -0.115], [0.815, 1.271, 1.617, 4.158], [-2.41, -0.693, -2.133, -0.693], [1.617, 4.158, -1.155, 2.772], [3.121, 0.0, 3.398, 0.0], [7.878, -4.158, 10.188, 4.158], [8.841, -0.693, 6.993, -1.848], [6.993, -1.848, 8.841, -3.003], [9.803, 2.772, 8.071, 3.465], [8.071, 3.465, 8.071, 0.924], [17.143, -4.158, 17.143, 4.158], [17.143, 4.158, 14.371, 1.617], [16.796, -2.541, 15.872, -1.732], [25.252, -4.158, 25.252, 4.158], [24.906, -2.541, 23.982, -1.732], [25.252, 4.158, 28.024, 1.617], [-25.252, -15.158, -25.252, -6.842], [-25.252, -10.076, -23.173, -11.462], [-25.252, -11.693, -23.173, -13.079], [-18.298, -15.158, -16.912, -6.842], [-15.087, -7.766, -14.81, -7.766], [-20.13, -13.541, -19.853, -13.541], [-10.073, -15.158, -10.073, -12.617], [-10.073, -11.231, -10.073, -6.842], [-7.07, -15.158, -7.07, -6.842], [-9.842, -11.693, -7.763, -12.617], [-7.763, -12.617, -9.842, -13.541], [-11.228, -10.769, -8.918, -12.617], [-10.419, -13.541, -11.343, -12.732], [-2.195, -15.158, -1.405, -11.116], [-1.29, -9.729, -0.809, -6.842], [0.809, -15.158, 1.598, -11.116], [1.713, -9.729, 2.195, -6.842], [-2.503, -9.152, -0.192, -11.0], [-1.579, -10.076, -3.658, -11.0], [-3.658, -11.0, -1.579, -11.924], [7.878, -15.158, 8.777, -12.617], [8.969, -11.231, 10.188, -6.842], [7.686, -10.769, 9.996, -12.617], [9.072, -11.693, 11.151, -12.617], [11.151, -12.617, 9.072, -13.541], [8.841, -11.693, 6.993, -12.848], [6.993, -12.848, 8.841, -14.003], [16.681, -15.158, 16.681, -6.842], [16.681, -8.228, 14.833, -9.383], [14.833, -9.383, 16.681, -10.538], [15.526, -9.152, 17.836, -11.0], [25.252, -15.158, 25.252, -12.617], [25.252, -11.231, 25.252, -6.842], [25.252, -11.693, 27.1, -12.848], [27.1, -12.848, 25.252, -14.003], [25.599, -11.693, 26.523, -10.884]].forEach((r) => {
+      const dx = r[2] - r[0], dy = r[3] - r[1], len = Math.hypot(dx, dy), w = 1.0;
+      const g = new T.Group(); g.position.set((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, top); g.rotation.z = Math.atan2(dy, dx); G.add(g);
+      const bar = new T.Mesh(new T.ExtrudeGeometry(rr(len + w, w, w * 0.45), { depth: 0.14, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.06, bevelSegments: 4, curveSegments: 10 }), armor); g.add(bar);
+      if (len > 0.6) { const c = new T.Mesh(new T.ExtrudeGeometry(rr(len + 0.2, 0.26, 0.12), { depth: 0.03, bevelEnabled: false, curveSegments: 6 }), core); c.position.z = 0.21; g.add(c); }
+    });
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => {
+      const L = 4, t = 0.5, x = sx * (W / 2 - 1.2), y = sy * (H / 2 - 1.2);
+      const a = new T.Mesh(new T.BoxGeometry(L, t, 0.04), mark); a.position.set(x - sx * (L / 2 - t / 2), y, top + 0.02); G.add(a);
+      const b = new T.Mesh(new T.BoxGeometry(t, L, 0.04), mark); b.position.set(x, y - sy * (L / 2 - t / 2), top + 0.02); G.add(b);
+    });
+    const R0 = Math.hypot(W, H) / 2, rings = [];
+    for (let i = 0; i < 3; i++) {
+      const mat = new T.MeshBasicMaterial({ color: brand, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, toneMapped: false });
+      const ring = new T.Mesh(new T.RingGeometry(R0, R0 + 0.55, 160), mat); ring.position.z = 0.1; G.add(ring); rings.push(ring);
+    }
+    const st = { yaw: -0.38, pitch: -0.62, vy: 0, vp: 0, drag: false, lx: 0, ly: 0, idle: 0, phase: 'intro', pt: 0, hold: Infinity, z0: null, base: 1, off: 0, w: 1, h: 1 };
+    const size = () => {
+      const r = cv.getBoundingClientRect(); if (!r.width) return;
+      R.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; st.w = r.width; st.h = r.height;
+      const narrow = r.width < 860, tn = Math.tan(cam.fov * Math.PI / 360), diag = Math.hypot(W, H);
+      const share = narrow ? 0.78 : 0.5;
+      st.base = diag / (2 * tn * Math.min(share * cam.aspect, narrow ? 0.62 : 0.72));
+      const vw = Math.max(r.width, r.height * 16 / 9);
+      st.close = W / (2 * tn * cam.aspect * (TAGW * vw / r.width));
+      st.off = narrow ? 0 : -0.17; st.offy = narrow ? -0.17 : 0;
+    };
+    const down = (e) => { if (st.phase !== 'intro') return; st.drag = true; st.lx = e.clientX; st.ly = e.clientY; st.idle = 0; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; };
+    const move = (e) => { if (!st.drag) return; const dx = e.clientX - st.lx, dy = e.clientY - st.ly; st.lx = e.clientX; st.ly = e.clientY; st.vy = dx * 0.006; st.vp = e.pointerType === 'touch' ? 0 : dy * 0.006; st.yaw += st.vy; st.pitch = Math.max(-3.1, Math.min(3.1, st.pitch + st.vp)); };
+    const up = () => { st.drag = false; cv.style.cursor = 'grab'; };
+    cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(size) : null; if (ro) ro.observe(cv); size();
+    const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+    const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    let last = performance.now(), clock = 0;
+    const loop = (now) => {
+      const real = Math.min(0.25, (now - last) / 1000), dt = Math.min(0.05, real); last = now;
+      this._tagRaf = requestAnimationFrame(loop);
+      if (this._filmOn) return;
+      clock += real; st.pt += real;
+      let k = 0;
+      if (st.phase === 'intro') {
+        if (!st.drag) {
+          st.yaw += st.vy; st.pitch += st.vp; st.vy *= 0.94; st.vp *= 0.94; st.idle += real;
+          if (!reduce && st.idle > 2) { st.yaw += dt * 0.22; st.pitch += (-0.62 - st.pitch) * dt * 0.6; }
+          st.pitch = Math.max(-3.1, Math.min(3.1, st.pitch));
+        }
+        if (!reduce && st.pt > st.hold && st.idle > 2.5) { st.phase = 'zoom'; st.pt = 0; st.z0 = { yaw: wrap(st.yaw), pitch: wrap(st.pitch) }; if (this.els.heroOver) this.els.heroOver.style.opacity = '0'; if (this.els.heroHint) this.els.heroHint.style.opacity = '0'; }
+      } else if (st.phase === 'zoom') {
+        k = ease(Math.min(1, st.pt / 1.7));
+        st.yaw = st.z0.yaw * (1 - k); st.pitch = st.z0.pitch * (1 - k);
+        if (st.pt >= 1.7 && !this._filmOn) { st.phase = 'wait'; this.startFilm(); }
+      } else k = 1;
+      const dist = st.base + (st.close - st.base) * k, off = st.off * (1 - k), offy = (st.offy || 0) * (1 - k);
+      cam.position.set(0, 0, dist); cam.lookAt(0, 0, 0);
+      if (off || offy) cam.setViewOffset(st.w, st.h, st.w * off, st.h * offy, st.w, st.h); else cam.clearViewOffset();
+      cam.updateProjectionMatrix();
+      G.rotation.set(st.pitch, 0, 0); G.rotateOnWorldAxis(new T.Vector3(0, 1, 0), st.yaw);
+      const per = 2.4, fade = 1 - k;
+      rings.forEach((rg, i) => { const p = ((clock / per) + i / rings.length) % 1; const sc = 1 + p * 1.35; rg.scale.set(sc, sc, 1); rg.material.opacity = (reduce ? 0 : 0.85) * (1 - p) * fade; });
+      core.emissiveIntensity = 1.4 + 1.2 * Math.max(0, Math.cos((clock / per) * Math.PI * 2)) * fade;
+      R.render(S, cam);
+    };
+    this._tag = { R, ro, pm, reset: () => { st.phase = 'intro'; st.pt = 0; st.hold = 7; st.idle = 3; st.yaw = -0.38 - 0.6; st.pitch = -0.62; st.vy = 0; st.vp = 0; } };
+    this._tagRaf = requestAnimationFrame(loop);
+  }
+  startFilm(noTag) {
+    const v = this.els.film, cv = this.els.tag3d, ov = this.els.heroOver, hi = this.els.heroHint;
+    if (!v) return;
+    const go = () => {
+      clearTimeout(this._seqT);
+      try { v.currentTime = 0; } catch (e) {}
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+      v.style.opacity = '1'; if (cv) cv.style.opacity = '0';
+      if (ov) ov.style.opacity = '0'; if (hi) hi.style.opacity = '0';
+      this._filmOn = true;
+    };
+    if (noTag) { v.loop = true; go(); return; }
+    if (v.readyState >= 3) { go(); return; }
+    const ready = () => { v.removeEventListener('canplay', ready); go(); };
+    v.addEventListener('canplay', ready);
+    try { v.load(); } catch (e) {}
+    this._seqT = setTimeout(() => { v.removeEventListener('canplay', ready); if (!this._filmOn && this._tag) { this._tag.reset(); if (ov) ov.style.opacity = '1'; if (hi) hi.style.opacity = '1'; } }, 8000);
+  }
+  endFilm() {
+    const fl = this.els.flash, v = this.els.film, cv = this.els.tag3d, ov = this.els.heroOver, hi = this.els.heroHint;
+    if (fl) fl.style.opacity = '1';
+    this._seqT = setTimeout(() => {
+      this._filmOn = false;
+      if (v) { v.style.opacity = '0'; try { v.pause(); v.currentTime = 0; } catch (e) {} }
+      if (cv) cv.style.opacity = '1';
+      if (ov) ov.style.opacity = '1'; if (hi) hi.style.opacity = '1';
+      if (this._tag) this._tag.reset();
+      if (fl) fl.style.opacity = '0';
+    }, 320);
+  }
+  disposeTag() {
+    if (this._tagWait) clearTimeout(this._tagWait);
+    if (this._seqT) clearTimeout(this._seqT);
+    if (this._tagRaf) cancelAnimationFrame(this._tagRaf);
+    if (this._tag) { if (this._tag.ro) this._tag.ro.disconnect(); this._tag.pm.dispose(); this._tag.R.dispose(); this._tag = null; }
+  }
+
+}
+
+
+(function () {
+  var c = new Component();
+  c.els = { heroOver: document.getElementById('heroOver'), tag3d: document.getElementById('tag3d') };
+  window.addEventListener('beforeunload', function () { c.componentWillUnmount && c.componentWillUnmount(); });
+  c.componentDidMount();
+})();
+</script>
+</body>
+</html>
