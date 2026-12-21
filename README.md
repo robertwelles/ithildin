@@ -2,7 +2,9 @@
 
 **The next evolution of product identification.** Website for Ithildin.
 
-![Ithildin hero: "The next evolution of product identification" beside a 3D model of the tag](docs/screenshots/hero.webp)
+**Live site: [robertwelles.github.io/ithildin](https://robertwelles.github.io/ithildin/)**
+
+[![Ithildin hero: "The next evolution of product identification" beside a 3D model of the tag](docs/screenshots/hero.webp)](https://robertwelles.github.io/ithildin/)
 
 <table>
   <tr>
