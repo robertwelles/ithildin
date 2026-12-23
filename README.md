@@ -26,3 +26,7 @@
 - Served by GitHub Pages from the `main` branch root; images are in `assets/`.
 
 Patent pending.
+
+## Author
+
+[robertwelles](https://github.com/robertwelles)
