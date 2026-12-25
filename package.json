@@ -1,0 +1,14 @@
+{
+  "name": "ithildin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Link tag numbers to barcodes and track items from reader events",
+  "type": "module",
+  "bin": { "ithildin": "bin/ithildin.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/ithildin.js serve",
+    "sim": "node bin/ithildin.js sim"
+  }
+}

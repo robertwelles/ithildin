@@ -19,6 +19,24 @@
 
 ![How it works: Stick, Link, Track](docs/screenshots/tech.webp)
 
+## Tracking software
+
+The Link and Track steps as working code: it pairs tag numbers with barcodes, then turns reader events into where each item is, where it has been, and what needs attention. Plain JavaScript with no dependencies; needs Node 20 or later.
+
+![Tracker page: five zones with parcels, an item's history and open alerts](docs/screenshots/tracker.webp)
+
+```
+npm start       # server and tracker page at http://127.0.0.1:8080
+npm run sim     # simulated warehouse at several read rates
+npm test
+```
+
+- `track/` is the tracking engine, event log, HTTP API and simulator.
+- `app/` is the tracker page. On the website it runs the simulator in the browser; from the server it shows real events.
+- [docs/tracking.md](docs/tracking.md) covers the API, the site file, the rules and their limits.
+
+It starts from tag numbers that a reader has already decoded. Reading the tag itself is not part of this repo.
+
 ## The site
 
 - A single static page (`index.html`) with a real-time 3D tag and reader scenes built in [three.js](https://threejs.org/) r159 (MIT, `assets/three.LICENSE.txt`).
